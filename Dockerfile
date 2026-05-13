@@ -17,8 +17,8 @@ RUN apt-get update && apt-get install -y nodejs npm && rm -rf /var/lib/apt/lists
 COPY backend/requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Copy backend
-COPY backend/ ./backend/
+# Copy backend to /app/app/
+COPY backend/ ./app/
 
 # Copy frontend build
 COPY --from=frontend-build /build-frontend/dist ./frontend/dist
@@ -29,4 +29,4 @@ RUN npm install -g serve
 EXPOSE 8000 5173
 
 # Run both services
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port 8000 &\nserve -s frontend/dist -l 5173"]
+CMD ["sh", "-c", "cd /app && uvicorn app.main:app --host 0.0.0.0 --port 8000 &\nserve -s frontend/dist -l 5173"]
