@@ -1,12 +1,13 @@
+from typing import ClassVar
 from urllib.parse import parse_qs, urlparse
 
 
 class YouTubeUrlParser:
     """Extracts video IDs from supported YouTube URL formats."""
 
-    _ALLOWED_SCHEMES = {"http", "https"}
-    _WATCH_HOSTS = {"www.youtube.com", "youtube.com", "m.youtube.com"}
-    _SHORT_HOSTS = {"youtu.be"}
+    _ALLOWED_SCHEMES: ClassVar[set[str]] = {"http", "https"}
+    _WATCH_HOSTS: ClassVar[set[str]] = {"www.youtube.com", "youtube.com", "m.youtube.com"}
+    _SHORT_HOSTS: ClassVar[set[str]] = {"youtu.be"}
 
     def extract_video_id(self, url: str) -> str:
         """Return the YouTube video ID from a supported URL."""

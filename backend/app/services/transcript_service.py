@@ -1,4 +1,4 @@
-from typing import Any
+from typing import Any, ClassVar
 
 from youtube_transcript_api import YouTubeTranscriptApi
 
@@ -29,7 +29,7 @@ class TranscriptServiceError(Exception):
 class TranscriptService:
     """Fetches transcripts and normalizes them for the API layer."""
 
-    _ENGLISH_LANGUAGES = ["en", "en-US", "en-GB", "en-CA", "en-AU"]
+    _ENGLISH_LANGUAGES: ClassVar[list[str]] = ["en", "en-US", "en-GB", "en-CA", "en-AU"]
 
     def __init__(self) -> None:
         self._client = YouTubeTranscriptApi()

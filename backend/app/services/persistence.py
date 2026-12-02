@@ -1,8 +1,9 @@
 import sqlite3
+from collections.abc import Iterator
 from contextlib import contextmanager
-from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
+from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
 from pathlib import Path
-from typing import Any, Iterator
+from typing import Any, ClassVar
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 
@@ -14,12 +15,12 @@ class PersistenceService:
     _MIN_TEMPERATURE = Decimal("0.2")
     _MAX_TEMPERATURE = Decimal("1.0")
     _DEFAULT_PROVIDER = "openai"
-    _SUPPORTED_PROVIDERS = {"openai", "gemini"}
-    _DEFAULT_MODELS = {
+    _SUPPORTED_PROVIDERS: ClassVar[set[str]] = {"openai", "gemini"}
+    _DEFAULT_MODELS: ClassVar[dict[str, str]] = {
         "openai": "gpt-5.4",
         "gemini": "gemini-3.1-pro-preview",
     }
-    _SUPPORTED_MODELS = {
+    _SUPPORTED_MODELS: ClassVar[dict[str, set[str]]] = {
         "openai": {"gpt-5.4", "gpt-5.4-mini", "gpt-5.4-nano"},
         "gemini": {
             "gemini-3.1-pro-preview",
@@ -27,7 +28,7 @@ class PersistenceService:
             "gemini-3.1-flash-lite-preview",
         },
     }
-    _SUPPORTED_TONES = {"editorial", "casual", "technical"}
+    _SUPPORTED_TONES: ClassVar[set[str]] = {"editorial", "casual", "technical"}
 
     def __init__(self, db_path: str | Path = BACKEND_DIR / "data" / "app.db") -> None:
         self._db_path = Path(db_path)

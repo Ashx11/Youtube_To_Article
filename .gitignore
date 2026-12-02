@@ -213,3 +213,6 @@ backend/outputs/
 # Keep the frontend source lib directory tracked.
 !frontend/src/lib/
 !frontend/src/lib/api.js
+
+# macOS
+.DS_Store

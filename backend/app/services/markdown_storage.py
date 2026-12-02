@@ -1,5 +1,6 @@
 import re
 from pathlib import Path
+from typing import ClassVar
 
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 
@@ -8,8 +9,8 @@ class MarkdownStorage:
     """Saves generated articles as Markdown files."""
 
     _INVALID_FILENAME_CHARS = re.compile(r"[^a-z0-9]+")
-    _SUPPORTED_PROVIDERS = {"openai", "gemini"}
-    _SUPPORTED_TONES = {"editorial", "casual", "technical"}
+    _SUPPORTED_PROVIDERS: ClassVar[set[str]] = {"openai", "gemini"}
+    _SUPPORTED_TONES: ClassVar[set[str]] = {"editorial", "casual", "technical"}
 
     def __init__(self, output_dir: str | Path = BACKEND_DIR / "outputs") -> None:
         self._output_dir = Path(output_dir)

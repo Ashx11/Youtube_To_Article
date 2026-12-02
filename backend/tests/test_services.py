@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from app.services.markdown_storage import MarkdownStorage
 from app.services.persistence import PersistenceService
 from app.services.youtube_url_parser import YouTubeUrlParser

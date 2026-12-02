@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 import os
-from typing import Iterator, Protocol
+from collections.abc import Iterator
+from typing import Protocol
 
 from openai import OpenAI
 

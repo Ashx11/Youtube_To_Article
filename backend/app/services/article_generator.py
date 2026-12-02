@@ -1,4 +1,5 @@
-from typing import Iterator
+from collections.abc import Iterator
+from typing import ClassVar
 
 from .article_providers import (
     ArticleProvider,
@@ -41,7 +42,7 @@ class ArticleGenerator:
         "such as 'In conclusion', 'This article explores', or similar stock "
         "transitions."
     )
-    _TONE_INSTRUCTIONS = {
+    _TONE_INSTRUCTIONS: ClassVar[dict[str, str]] = {
         "editorial": (
             "Write in a polished, structured, slightly formal voice with the feel of "
             "a high-quality published article. Use smooth transitions, well-formed "

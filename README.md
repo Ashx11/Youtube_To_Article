@@ -5,7 +5,7 @@
 ## 📖 Overview
 This project converts YouTube videos into structured, high-quality articles through a modular processing pipeline. It demonstrates an extensible, production-ready architecture featuring multi-provider support, intelligent caching, and a containerized full-stack environment.
 
-**Live Demo:** https://youtube-to-article-main.fly.dev/
+**Live Demo:** currently offline (hosting expired). See the demo video below, or run the full stack locally with `docker compose up --build`.
 
 ## Demo
 
